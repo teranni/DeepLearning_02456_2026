@@ -1,0 +1,67 @@
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30615706: <week2_2_1> in cluster <dcc> Exited
+
+Job <week2_2_1> was submitted from host <n-62-30-3> by user <s253719> in cluster <dcc> at Sun Dec  6 13:44:30 2026
+Job was executed on host(s) <n-62-31-22>, in queue <hpc>, as user <s253719> in cluster <dcc> at Sun Dec  6 13:44:32 2026
+</zhome/7e/0/224017> was used as the home directory.
+</zhome/7e/0/224017/DeepLearning_02456_2026> was used as the working directory.
+Started at Sun Dec  6 13:44:32 2026
+Terminated at Sun Dec  6 21:20:28 2026
+Results reported at Sun Dec  6 21:20:28 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/usr/bin/env bash
+#BSUB -q hpc
+#BSUB -J week2_2_1
+#BSUB -n 1
+#BSUB -W 24:00
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -o week2_2_1.%J.out
+#BSUB -e week2_2_1.%J.err
+
+set -euo pipefail
+
+cd /zhome/7e/0/224017/DeepLearning_02456_2026
+
+source .venv/bin/activate
+mkdir -p batch_output
+
+jupyter nbconvert \
+  --to notebook \
+  --execute \
+  --ExecutePreprocessor.timeout=-1 \
+  --ExecutePreprocessor.kernel_name=dl02456 \
+  --output 2.1-executed \
+  --output-dir batch_output \
+  "Week2 Feedforward Python/2.1 FNN AutoDif Nanograd.ipynb"
+
+------------------------------------------------------------
+
+Exited with exit code 120.
+
+Resource usage summary:
+
+    CPU time :                                   27337.32 sec.
+    Max Memory :                                 3502 MB
+    Average Memory :                             3385.25 MB
+    Total Requested Memory :                     8192.00 MB
+    Delta Memory :                               4690.00 MB
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                25
+    Run time :                                   27356 sec.
+    Turnaround time :                            27358 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <week2_2_1.30615706.err> for stderr output of this job.
+
